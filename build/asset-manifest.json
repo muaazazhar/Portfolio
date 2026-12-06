@@ -1,17 +1,21 @@
 {
   "files": {
-    "main.css": "/Portfolio/static/css/main.2b63a7cd.css",
-    "main.js": "/Portfolio/static/js/main.44d0f191.js",
-    "static/media/heroImage.png": "/Portfolio/static/media/heroImage.ad0e2f80ab27efada9bc.png",
+    "main.css": "/Portfolio/static/css/main.54e861e2.css",
+    "main.js": "/Portfolio/static/js/main.2846f4ea.js",
+    "static/js/336.2325ec8d.chunk.js": "/Portfolio/static/js/336.2325ec8d.chunk.js",
+    "static/js/476.7b247555.chunk.js": "/Portfolio/static/js/476.7b247555.chunk.js",
     "static/media/Resume.pdf": "/Portfolio/static/media/Resume.46df1f034f9d8974f735.pdf",
     "static/media/applicant-kanban.jpg": "/Portfolio/static/media/applicant-kanban.f6d0316cd73b226f4449.jpg",
     "static/media/org-dashboard.jpg": "/Portfolio/static/media/org-dashboard.d3f315fde73d005c37c0.jpg",
+    "static/media/portrait.jpg": "/Portfolio/static/media/portrait.92074dc06f21d282d705.jpg",
     "static/media/merchant-dashboard.jpg": "/Portfolio/static/media/merchant-dashboard.231cc01b1e7e6306f248.jpg",
     "static/media/inventory-catalogue.jpg": "/Portfolio/static/media/inventory-catalogue.d171e1451754d8adbf3c.jpg",
     "static/media/product-detail.jpg": "/Portfolio/static/media/product-detail.f2d9ffe3ac91cd64695b.jpg",
     "static/media/complaint-tracking.jpg": "/Portfolio/static/media/complaint-tracking.551d0edb035aee0860ba.jpg",
     "static/media/order-management.jpg": "/Portfolio/static/media/order-management.fe297c3c3cceda797390.jpg",
+    "static/media/archivo-latin-wdth-normal.woff2": "/Portfolio/static/media/archivo-latin-wdth-normal.bb1dad4de4bf8ae0cf6f.woff2",
     "static/media/storefront-home.jpg": "/Portfolio/static/media/storefront-home.d217c5fb1d0e0062b2ad.jpg",
+    "static/media/archivo-latin-ext-wdth-normal.woff2": "/Portfolio/static/media/archivo-latin-ext-wdth-normal.009725e3b373d5e8f0a1.woff2",
     "static/media/analytics.jpg": "/Portfolio/static/media/analytics.9f28f14a7ee011faa555.jpg",
     "static/media/hiring-dashboard.jpg": "/Portfolio/static/media/hiring-dashboard.52c2e07cc1d9ab83ef7a.jpg",
     "static/media/catalogue-home.jpg": "/Portfolio/static/media/catalogue-home.e34ff1161ed87bc147ff.jpg",
@@ -22,13 +26,15 @@
     "static/media/candidate-dashboard.jpg": "/Portfolio/static/media/candidate-dashboard.eabf3d14a9fd3ab98337.jpg",
     "static/media/admin-panel.jpg": "/Portfolio/static/media/admin-panel.186ad35260cc9d87bc17.jpg",
     "static/media/checkout-payment.jpg": "/Portfolio/static/media/checkout-payment.b6f73c35342e4e16f869.jpg",
+    "static/media/archivo-vietnamese-wdth-normal.woff2": "/Portfolio/static/media/archivo-vietnamese-wdth-normal.164cfad175548d8d65ee.woff2",
     "static/media/wallet.jpg": "/Portfolio/static/media/wallet.f8ee7544dbb2aae7dd5a.jpg",
     "index.html": "/Portfolio/index.html",
-    "main.2b63a7cd.css.map": "/Portfolio/static/css/main.2b63a7cd.css.map",
-    "main.44d0f191.js.map": "/Portfolio/static/js/main.44d0f191.js.map"
+    "main.54e861e2.css.map": "/Portfolio/static/css/main.54e861e2.css.map",
+    "main.2846f4ea.js.map": "/Portfolio/static/js/main.2846f4ea.js.map",
+    "476.7b247555.chunk.js.map": "/Portfolio/static/js/476.7b247555.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.2b63a7cd.css",
-    "static/js/main.44d0f191.js"
+    "static/css/main.54e861e2.css",
+    "static/js/main.2846f4ea.js"
   ]
 }

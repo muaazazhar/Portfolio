@@ -1,70 +1,58 @@
-# Getting Started with Create React App
+# Muaaz Azhar — Portfolio
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Single-page portfolio built with Create React App, deployed to GitHub Pages at
+<https://muaazazhar.github.io/Portfolio/>.
 
-## Available Scripts
+## Run locally
 
-In the project directory, you can run:
+```bash
+npm ci
+npm start            # dev server on http://localhost:3000
+```
 
-### `npm start`
+Production build (identical to what CI runs; lint warnings fail the build):
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+```bash
+CI=true npm run build
+```
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+To preview the build under the same `/Portfolio/` sub-path GitHub Pages uses:
 
-### `npm test`
+```bash
+mkdir -p /tmp/pages && ln -sfn "$PWD/build" /tmp/pages/Portfolio
+python3 -m http.server 5050 --directory /tmp/pages   # open http://localhost:5050/Portfolio/
+```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Deploy
 
-### `npm run build`
+GitHub Pages serves the `gh-pages` branch. `npm run deploy` builds and pushes `build/` to it:
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```bash
+npm run deploy
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Configuration decisions
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+- **Base path** comes from `homepage` in `package.json`; CRA prefixes every asset with
+  `/Portfolio/`. There is no client-side router (sections are `#` anchors), so no 404
+  fallback or HashRouter is needed.
+- **Fonts** are self-hosted (`@fontsource-variable/archivo`, width + weight axes) and
+  bundled by webpack, so they resolve under the sub-path with no third-party request.
+- **Animation** uses [Motion](https://motion.dev) (`motion/react`) with `LazyMotion`;
+  the animation features load as a separate chunk after first paint (`src/motionFeatures.js`).
+  `MotionConfig reducedMotion="user"` plus explicit `useReducedMotion` checks turn off
+  parallax, scroll-scrubbed entrances, the hero request loop and the screenshot autoplay.
+- **Contact form** sends through EmailJS from the browser. The EmailJS key in
+  `Contact.jsx` is a *public* key meant for client code; restrict allowed origins in the
+  EmailJS dashboard.
+- **Content** lives in the `constants.js` / `*Data.js` file next to each section
+  (`Projects/constants.js`, `Experience/experienceData.js`, `Skils/constants.js`,
+  `About/constants.js`, `Contact/contactData.js`). Years of experience are computed from
+  the start date in `About/getExperience.js`.
 
-### `npm run eject`
+## Design system
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Tokens are in `src/index.css`: lichen paper `#E7EAE2`, ink `#121614`, teal accent, and a
+signal amber reserved for the "request" motif (hero diagram, timeline rail, scroll
+progress, active thumbnails). One typeface, Archivo, used at 125% width for display and
+100% for text.

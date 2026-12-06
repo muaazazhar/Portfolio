@@ -1,23 +1,27 @@
-import Header from "./Components/Header/Header";
 import Navbar from "./Components/Shared/Navbar/Navbar";
-import ThemeToggle from "./Components/Shared/ThemeToggle/ThemeToggle";
-import About from "./Components/About/About";
-import Skills from "./Components/Skils/Skills";
+import Header from "./Components/Header/Header";
 import Projects from "./Components/Projects/Projects";
+import Experience from "./Components/Experience/Experience";
+import Skills from "./Components/Skils/Skills";
+import About from "./Components/About/About";
 import Contact from "./Components/Contact/Contact";
 import Footer from "./Components/Footer/Footer";
-
 
 function App() {
   return (
     <>
-      <ThemeToggle />
-      <Header />
+      <a href="#main-content" className="skip-link">
+        Skip to main content
+      </a>
       <Navbar />
-      <About />
-      <Skills />
-      <Projects />
-      <Contact />
+      <main id="main-content">
+        <Header />
+        <Projects />
+        <Experience />
+        <Skills />
+        <About />
+        <Contact />
+      </main>
       <Footer />
     </>
   );

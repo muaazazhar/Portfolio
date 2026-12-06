@@ -1,72 +1,239 @@
-header {
-    height: 60vh;
-    padding-top: 7rem;
-    overflow: hidden;
+.hero {
+  position: relative;
+  min-height: 100svh;
+  padding-top: calc(var(--nav-height) + clamp(2rem, 6vh, 4.5rem));
+  padding-bottom: clamp(3rem, 8vh, 6rem);
+  overflow: hidden;
 }
 
-.header_container {
-    text-align: center;
-    height: 100%;
-    position: relative;
+.hero-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
 }
 
-/* ============= CTA =============== */
-.cta {
-    margin-top: 2.5rem;
-    display: flex;
-    gap: 1.2rem;
-    justify-content: center;
+.hero-status-dot {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
 }
 
-/* ============= HEADER SOCIALS ============ */
-.header_socials {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.8rem;
-    position: absolute;
-    left: 0;
-    bottom: 5rem;
+.hero-status-dot::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1px solid var(--accent);
+  animation: statusPulse 2.4s var(--ease-out) infinite;
 }
 
-.header_socials > a:hover {
-    scale: 120%;
-    animation-duration: 200ms;
+@keyframes statusPulse {
+  from { transform: scale(0.6); opacity: 1; }
+  to { transform: scale(1.8); opacity: 0; }
 }
 
-.header_socials::after {
-    content: '';
-    width: 1px;
-    height: 2rem;
-    background: var(--color-primary);
+/* The name is the typographic anchor: widest, heaviest setting of Archivo. */
+.hero-name {
+  margin-top: clamp(1rem, 3vh, 2rem);
+  font-size: clamp(4rem, 15vw, 12.5rem);
+  font-weight: 800;
+  font-stretch: 125%;
+  line-height: 0.86;
+  letter-spacing: -0.055em;
+  will-change: transform;
 }
 
-/* ============== Scroll Button =============== */
-.scroll_down {
-    position: absolute;
-    right: -2.3rem;
-    bottom: 8rem;
-    transform: rotate(90deg);
-    font-weight: 300;
-    font-size: 0.9rem;
+.hero-name-lines {
+  display: flex;
+  flex-direction: column;
 }
 
-
-/* ================== Tablet Media queries ================== */
-@media screen and (max-width: 1024px) {
-    header {
-        height: fit-content;
-    }
+.hero-name-line {
+  display: inline-flex;
+  white-space: nowrap;
 }
 
-/* ================== Mobile Media queries ================== */
-@media screen and (max-width: 600px){
-    header {
-        height: fit-content;
-    }
+.hero-name-line:last-child {
+  padding-left: 1.15em;
+}
 
-    .header_socials,
-    .scroll_down {
-        display: none;
-    }
+.hero-name-mask {
+  display: inline-block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+
+.hero-name-char {
+  display: inline-block;
+}
+
+.hero-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: start;
+  margin-top: clamp(2.5rem, 6vh, 4.5rem);
+  padding-top: 2rem;
+  border-top: 1px solid var(--border-strong);
+}
+
+.hero-statement {
+  font-size: clamp(1.35rem, 2.1vw, 1.75rem);
+  font-weight: 520;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  max-width: 28ch;
+  text-wrap: balance;
+}
+
+.hero-detail {
+  margin-top: 1.1rem;
+  color: var(--text-secondary);
+  max-width: 46ch;
+}
+
+.hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.hero-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-top: 1.75rem;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+/* Request-path diagram */
+.request-path {
+  position: relative;
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 0 1.25rem;
+}
+
+.request-path-track {
+  position: relative;
+}
+
+.request-path-track::before {
+  content: "";
+  position: absolute;
+  top: calc(100% / 6);
+  bottom: calc(100% / 6);
+  left: 50%;
+  width: 1px;
+  background: var(--border-strong);
+}
+
+.request-path-packet {
+  position: absolute;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border-radius: 50%;
+  background: var(--signal);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--signal) 22%, transparent);
+}
+
+.request-path-tiers {
+  display: grid;
+  grid-template-rows: repeat(3, 1fr);
+}
+
+.request-path-tier {
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--border-subtle);
+  cursor: default;
+  outline-offset: 0;
+}
+
+.request-path-tier:first-child {
+  padding-top: 0.25rem;
+}
+
+.request-path-label {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 650;
+  color: var(--text-muted);
+  transition: color var(--transition-base);
+}
+
+.request-path-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 1.1rem;
+  margin-top: 0.4rem;
+  font-size: clamp(1.15rem, 1.7vw, 1.45rem);
+  font-weight: 600;
+  font-stretch: 108%;
+  letter-spacing: -0.01em;
+  color: var(--text-muted);
+  transition: color var(--transition-base);
+}
+
+.request-path-tier.is-active .request-path-label {
+  color: var(--signal-ink);
+  transition-delay: 550ms; /* light up as the packet arrives, not when it leaves */
+}
+
+.request-path-tier.is-active .request-path-items {
+  color: var(--text-primary);
+  transition-delay: 550ms;
+}
+
+.request-path-tier.is-active:hover .request-path-label,
+.request-path-tier.is-active:hover .request-path-items,
+.request-path-tier.is-active:focus-visible .request-path-label,
+.request-path-tier.is-active:focus-visible .request-path-items {
+  transition-delay: 300ms;
+}
+
+.request-path-caption {
+  grid-column: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.request-path-arrow {
+  display: inline-block;
+  transition: transform 500ms var(--ease-out);
+}
+
+.request-path-arrow.is-up {
+  transform: rotate(180deg);
+}
+
+@media (max-width: 960px) {
+  .hero {
+    min-height: auto;
+  }
+
+  .hero-body {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .hero-name-line:last-child {
+    padding-left: 0.6em;
+  }
+
+  .hero-cta .btn {
+    flex: 1 1 auto;
+  }
 }

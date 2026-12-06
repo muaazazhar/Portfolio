@@ -1,50 +1,66 @@
-import React, { useEffect, useState } from "react";
+import React, { useRef } from "react";
+import { useReducedMotion, useScroll, useTransform } from "motion/react";
+import * as m from "motion/react-m";
 import "./about.css";
-import ME from "../../assets/heroImage.png";
-import { FaAward } from "react-icons/fa";
-import { GiGraduateCap } from "react-icons/gi";
-import { VscFolderLibrary } from "react-icons/vsc";
-import { about_text } from "./constants";
-import { getExperience } from "./getExperience";
+import SectionHeader from "../Shared/SectionHeader/SectionHeader";
+import { aboutParagraphs, engineeringPrinciples } from "./constants";
+import Portrait from "../../assets/portrait.jpg";
+
+const ease = [0.22, 1, 0.36, 1];
 
 const About = () => {
-  const [exp, setExp] = useState();
+  const frameRef = useRef(null);
+  const { scrollYProgress } = useScroll({ target: frameRef, offset: ["start end", "end start"] });
+  const imageY = useTransform(scrollYProgress, [0, 1], ["-8%", "8%"]);
+  const reduceMotion = useReducedMotion();
 
-  useEffect(() => {
-    const { years, months, days } = getExperience();
-    setExp(`${years} years and ${months} months and ${days} days`);
-  }, []);
   return (
-    <section id="about">
-      <h5>Get To Know</h5>
-      <h2>About Me</h2>
-      <div className="container about_container">
-        <div className="about_me">
-          <img src={ME} alt="Profile" className="about_me-image" />
-        </div>
-        <div className="about_content">
-          <div className="about_cards">
-            <article className="about_card surface-card">
-              <FaAward className="about_icon" />
-              <h5>Experience</h5>
-              <small>{exp}</small>
-            </article>
+    <section id="about" className="section about" aria-labelledby="about-title">
+      <div className="container">
+        <SectionHeader id="about-title" title="How I work" />
 
-            <article className="about_card surface-card">
-              <GiGraduateCap className="about_icon" />
-              <h5>Degree</h5>
-              <small>BSCS(GCU Lahore)</small>
-            </article>
-            <article className="about_card surface-card">
-              <VscFolderLibrary className="about_icon" />
-              <h5>Projects</h5>
-              <small>Inventory, social, and data analysis platforms</small>
-            </article>
+        <div className="about-layout">
+          <m.figure
+            ref={frameRef}
+            className="about-portrait"
+            initial={{ clipPath: "inset(100% 0 0 0)" }}
+            whileInView={{ clipPath: "inset(0% 0 0 0)" }}
+            viewport={{ once: true, margin: "0px 0px -20% 0px" }}
+            transition={{ duration: 1.2, ease }}
+          >
+            <m.img
+              src={Portrait}
+              alt="Muaaz Azhar"
+              width="820"
+              height="1230"
+              loading="lazy"
+              decoding="async"
+              style={reduceMotion ? undefined : { y: imageY }}
+            />
+          </m.figure>
+
+          <div className="about-text">
+            {aboutParagraphs.map((paragraph, i) => (
+              <p key={paragraph.slice(0, 32)} className={i === 0 ? "about-intro" : "about-paragraph"}>
+                {paragraph}
+              </p>
+            ))}
+
+            <ul className="about-principles">
+              {engineeringPrinciples.map((item, i) => (
+                <m.li
+                  key={item.title}
+                  initial={{ opacity: 0, x: -40 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true, margin: "0px 0px -10% 0px" }}
+                  transition={{ duration: 0.8, ease, delay: i * 0.08 }}
+                >
+                  <h3>{item.title}</h3>
+                  <p>{item.detail}</p>
+                </m.li>
+              ))}
+            </ul>
           </div>
-          <p>{about_text}</p>
-          <a href="#contact" className="btn btn-primary">
-            Let's Talk
-          </a>
         </div>
       </div>
     </section>

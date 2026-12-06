@@ -1,95 +1,80 @@
-.about_container {
-  display: grid;
-  grid-template-columns: 35% 50%;
-  gap: 15%;
+.about {
+  overflow-x: clip;
 }
 
-.about_me {
+.about-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: start;
+}
+
+.about-portrait {
+  position: sticky;
+  top: calc(var(--nav-height) + 2rem);
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: var(--bg-sunken);
+}
+
+.about-portrait img {
   width: 100%;
-  aspect-ratio: 1/1;
-  border-radius: 2rem;
-  background: linear-gradient(45deg, transparent, var(--color-primary));
+  height: 116%;
+  margin-top: -8%;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.about-intro {
+  font-size: clamp(1.35rem, 2.2vw, 1.8rem);
+  font-weight: 520;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+  text-wrap: pretty;
+}
+
+.about-paragraph {
+  margin-top: 1.5rem;
+  color: var(--text-secondary);
+  max-width: 62ch;
+}
+
+.about-principles {
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+.about-principles li {
   display: grid;
-  place-items: center;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 0.5rem 2rem;
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--border-subtle);
 }
 
-.about_me-image {
-    border-radius: 2rem;
-    overflow: hidden;
-    transform: rotate(10deg);
-    transition: var(--transition);
+.about-principles h3 {
+  font-size: 1.1rem;
+  font-weight: 680;
+  letter-spacing: -0.01em;
 }
 
-.about_me-image:hover {
-    transform: rotate(0deg);
+.about-principles p {
+  color: var(--text-secondary);
+  font-size: 0.98rem;
 }
 
-.about_cards {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.5rem;
-}
+@media (max-width: 860px) {
+  .about-layout {
+    grid-template-columns: 1fr;
+  }
 
-.about_card {
-    border-radius: 1rem;
-    padding: 2rem;
-    text-align: center;
-}
+  .about-portrait {
+    position: relative;
+    top: 0;
+    max-width: 420px;
+  }
 
-.about_icon {
-    color: var(--color-primary);
-    font-size: 1.4rem;
-    margin-bottom: 1rem;
-}
-
-.about_card > h5 {
-    font-size: 0.95rem;
-}
-
-.about_card > small {
-    font-size: 0.8rem;
-    color: var(--color-light);
-    font-weight: 500;
-}
-
-.about_content > p {
-    margin: 2rem 0 2.6rem;
-    color: var(--color-light);
-    text-align: justify;
-    font-weight: 600;
-}
-
-/* ==================== Media Queries(Medium Sized Devices) ==================== */
-@media screen and (max-width: 1024px) {
-    .about_container{
-        grid-template-columns: 1fr;
-        gap: 0;
-    }
-    .about_me{
-        width: 50%;
-        margin: 2rem auto 4rem;
-    }
-    .about_content p{
-        margin: 1rem 0 1.5rem;
-    }
-}
-  
-  
-/* ==================== Media Queries(Small Sized Devices) ==================== */
-@media screen and (max-width: 600px) {
-    .about_me{
-        width: 65%;
-        margin: 2rem auto 3rem;
-    }
-    .about_cards{
-        grid-template-columns: 1fr 1fr;
-        gap: 1rem;
-    }
-    .about_content{
-        text-align: center;
-    }
-    .about_content p{
-        margin : 1.5rem;
-        text-align: justify;
-    }
+  .about-principles li {
+    grid-template-columns: 1fr;
+  }
 }

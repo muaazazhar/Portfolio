@@ -1,63 +1,63 @@
 import React from "react";
+import * as m from "motion/react-m";
 import "./skills.css";
-import SkillCard from "../Shared/SkillsCard/SkillCard";
-import {
-  backend_Skills,
-  databases_Skills,
-  frontend_Skills,
-  mobile_Skills,
-  tools,
-} from "./constants";
+import SectionHeader from "../Shared/SectionHeader/SectionHeader";
+import { capabilityGroups } from "./constants";
 
-const Skills = () => {
-  return (
-    <section id="skills">
-      <h5>What Skills I have?</h5>
-      <h2>My Skills</h2>
-      <div className="container skill_container">
-        <div className="skill_frontend surface-card">
-          <h3>Frontend Development</h3>
-          <div className="skill_content">
-            {frontend_Skills.map((name, i) => (
-              <SkillCard name={name} key={i} />
-            ))}
-          </div>
-        </div>
-        <div className="skill_backend surface-card">
-          <h3>Mobile Development</h3>
-          <div className="skill_content">
-            {mobile_Skills.map((name, i) => (
-              <SkillCard name={name} key={i} />
-            ))}
-          </div>
-        </div>
-        <div className="skill_backend surface-card">
-          <h3>Backend Development</h3>
-          <div className="skill_content">
-            {backend_Skills.map((name, i) => (
-              <SkillCard name={name} key={i} />
-            ))}
-          </div>
-        </div>
-        <div className="languages surface-card">
-          <h3>Databases & APIs</h3>
-          <div className="skill_content">
-            {databases_Skills.map((name, i) => (
-              <SkillCard name={name} key={i} />
-            ))}
-          </div>
-        </div>
-        <div className="tools surface-card">
-          <h3>Collaboration & Workflow</h3>
-          <div className="skill_content">
-            {tools.map((name, i) => (
-              <SkillCard name={name} key={i} />
-            ))}
-          </div>
-        </div>
+const ease = [0.22, 1, 0.36, 1];
+
+const Skills = () => (
+  <section id="skills" className="section skills" aria-labelledby="skills-title">
+    <div className="container">
+      <SectionHeader id="skills-title" title="The stack I use">
+        Tools I have shipped production work with, grouped by layer, with the
+        core of each group set large.
+      </SectionHeader>
+
+      <div className="stack-groups">
+        {capabilityGroups.map((group) => (
+          <m.article
+            key={group.id}
+            className="stack-group"
+            initial="hidden"
+            whileInView="shown"
+            viewport={{ once: true, margin: "0px 0px -15% 0px" }}
+          >
+            <div className="stack-group-head">
+              <h3 className="stack-group-title">{group.title}</h3>
+              <p className="stack-group-desc">{group.description}</p>
+            </div>
+            <div>
+              <ul className="stack-primary">
+                {group.primary.map((item, i) => (
+                  <m.li
+                    key={item}
+                    variants={{
+                      hidden: { x: -60, opacity: 0 },
+                      shown: { x: 0, opacity: 1, transition: { duration: 0.8, ease, delay: i * 0.06 } },
+                    }}
+                  >
+                    {item}
+                  </m.li>
+                ))}
+              </ul>
+              <m.ul
+                className="stack-supporting"
+                variants={{
+                  hidden: { opacity: 0 },
+                  shown: { opacity: 1, transition: { duration: 0.8, delay: 0.35 } },
+                }}
+              >
+                {group.supporting.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </m.ul>
+            </div>
+          </m.article>
+        ))}
       </div>
-    </section>
-  );
-};
+    </div>
+  </section>
+);
 
 export default Skills;

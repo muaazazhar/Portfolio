@@ -1,52 +1,62 @@
-.skill_container {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 2rem;
+.skills {
+  overflow-x: clip;
 }
 
-.skill_container > div {
-    padding: 2.4rem 5rem;
-    border-radius: 2rem;
+.stack-group {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr);
+  gap: 1.5rem 4rem;
+  padding: clamp(1.75rem, 3vw, 2.5rem) 0;
+  border-bottom: 1px solid var(--border-subtle);
 }
 
-.skill_container > div h3 {
-    text-align: center;
-    margin-bottom: 2rem;
-    color: var(--color-primary);
+.stack-group:first-child {
+  padding-top: 0;
 }
 
-.skill_content {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    row-gap: 2rem;
+.stack-group-title {
+  font-size: var(--step-1);
+  font-weight: 700;
+  letter-spacing: -0.015em;
 }
 
-/* ==================== Media Queries(Medium Sized Devices) ==================== */
-@media screen and (max-width: 1024px) {
-    .skill_container {
-        grid-template-columns: 1fr;
-    }
-    .skill_container > div {
-        width: 80%;
-        padding: 2rem;
-        margin: 0 auto;
-    }
-    .skill_content {
-        padding: 1rem;
-    }
+.stack-group-desc {
+  margin-top: 0.5rem;
+  max-width: 36ch;
+  font-size: 0.97rem;
+  color: var(--text-secondary);
 }
-  
-  
-/* ==================== Media Queries(Small Sized Devices) ==================== */
-@media screen and (max-width: 600px) {
-    .skill_container {
-        gap: 1rem;
-    }
-    .skill_container > div {
-        width: 100%;
-        padding: 1.5rem;
-    }
-    .skill_content {
-        grid-template-columns: 1fr;
-    }
+
+.stack-primary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.6rem;
+  font-size: clamp(1.5rem, 3vw, 2.35rem);
+  font-weight: 720;
+  font-stretch: 115%;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+}
+
+.stack-primary li {
+  transition: color var(--transition-fast);
+}
+
+.stack-primary li:hover {
+  color: var(--accent);
+}
+
+.stack-supporting {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.25rem;
+  margin-top: 1rem;
+  color: var(--text-muted);
+  font-weight: 540;
+}
+
+@media (max-width: 800px) {
+  .stack-group {
+    grid-template-columns: 1fr;
+  }
 }

@@ -18,4 +18,15 @@ function getExperience() {
   return { years, months, days };
 }
 
-export { getExperience };
+function pluralize(count, unit) {
+  return `${count} ${unit}${count === 1 ? "" : "s"}`;
+}
+
+function formatExperienceDuration({ years, months } = getExperience()) {
+  const parts = [];
+  if (years > 0) parts.push(pluralize(years, "year"));
+  if (months > 0) parts.push(pluralize(months, "month"));
+  return parts.join(" and ") || "0 months";
+}
+
+export { getExperience, formatExperienceDuration };

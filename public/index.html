@@ -3,13 +3,13 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#000000" />
+    <meta name="theme-color" content="#0E1412" />
     <meta
       name="description"
-      content="Muaaz Azhar - Software Engineer portfolio showcasing full-stack development, backend systems, and data analysis work."
+      content="Muaaz Azhar, full-stack software engineer in Lahore. React, React Native, Node.js, NestJS, Python FastAPI, PostgreSQL, MongoDB and Redis."
     />
     <link rel="icon" type="image/svg+xml" href="%PUBLIC_URL%/favicon.svg" />
-    <title>Muaaz Azhar | Software Engineer</title>
+    <title>Muaaz Azhar — Full-Stack Software Engineer</title>
     <script>
       (function () {
         var stored = localStorage.getItem("theme");
@@ -18,6 +18,10 @@
           theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
         }
         document.documentElement.setAttribute("data-theme", theme);
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) {
+          meta.setAttribute("content", theme === "dark" ? "#0E1412" : "#E7EAE2");
+        }
       })();
     </script>
   </head>

@@ -11,20 +11,28 @@ const options = [
 
 const ThemeToggle = () => {
   const { theme, setTheme } = useTheme();
+  const activeIndex = Math.max(0, options.findIndex((o) => o.value === theme));
 
   return (
-    <div className="theme_toggle" role="radiogroup" aria-label="Theme preference">
+    <div
+      className="theme-toggle"
+      role="radiogroup"
+      aria-label="Color theme"
+      style={{ "--active": activeIndex }}
+    >
+      <span className="theme-toggle-thumb" aria-hidden="true" />
       {options.map(({ value, label, Icon }) => (
         <button
           key={value}
           type="button"
           role="radio"
           aria-checked={theme === value}
+          aria-label={`${label} theme`}
           title={`${label} theme`}
-          className={theme === value ? "active" : ""}
+          className={`theme-toggle-btn ${theme === value ? "is-active" : ""}`}
           onClick={() => setTheme(value)}
         >
-          <Icon size={16} />
+          <Icon size={14} aria-hidden="true" />
         </button>
       ))}
     </div>

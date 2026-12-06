@@ -13,24 +13,32 @@ const readStoredTheme = () => {
   return THEMES.includes(stored) ? stored : "system";
 };
 
+const syncThemeColorMeta = (resolvedTheme) => {
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) {
+    meta.setAttribute("content", resolvedTheme === "dark" ? "#0E1412" : "#E7EAE2");
+  }
+};
+
 const ThemeProvider = ({ children }) => {
   const [theme, setTheme] = useState(readStoredTheme);
-  const resolvedTheme = theme === "system" ? getSystemTheme() : theme;
+  const [systemTheme, setSystemTheme] = useState(getSystemTheme);
+  const resolvedTheme = theme === "system" ? systemTheme : theme;
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", resolvedTheme);
+    syncThemeColorMeta(resolvedTheme);
     window.localStorage.setItem(STORAGE_KEY, theme);
   }, [theme, resolvedTheme]);
 
   useEffect(() => {
-    if (theme !== "system") return;
     const media = window.matchMedia("(prefers-color-scheme: dark)");
     const handleChange = () => {
-      document.documentElement.setAttribute("data-theme", getSystemTheme());
+      setSystemTheme(getSystemTheme());
     };
     media.addEventListener("change", handleChange);
     return () => media.removeEventListener("change", handleChange);
-  }, [theme]);
+  }, []);
 
   const value = useMemo(() => ({ theme, resolvedTheme, setTheme }), [theme, resolvedTheme]);
 

@@ -1,46 +1,49 @@
-.theme_toggle {
-    position: fixed;
-    top: 1.5rem;
-    right: 1.5rem;
-    z-index: 10;
-    display: flex;
-    gap: 0.3rem;
-    padding: 0.35rem;
-    background: var(--color-nav-bg);
-    border-radius: 3rem;
-    backdrop-filter: blur(15px);
+.theme-toggle {
+  --size: 32px;
+  position: relative;
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
 }
 
-.theme_toggle > button {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 2.1rem;
-    height: 2.1rem;
-    border-radius: 50%;
-    background: transparent;
-    color: var(--color-light);
-    cursor: pointer;
-    transition: var(--transition);
+.theme-toggle-thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 999px;
+  background: var(--text-primary);
+  transform: translateX(calc(var(--active) * var(--size)));
+  transition: transform 420ms var(--ease-out);
 }
 
-.theme_toggle > button:hover {
-    color: var(--color-white);
+.theme-toggle-btn {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: var(--size);
+  height: var(--size);
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color var(--transition-fast);
 }
 
-.theme_toggle > button.active {
-    background: var(--color-primary);
-    color: var(--color-bg);
+.theme-toggle-btn:hover {
+  color: var(--text-primary);
 }
 
-@media screen and (max-width: 600px) {
-    .theme_toggle {
-        top: 1rem;
-        right: 1rem;
-    }
+.theme-toggle-btn.is-active {
+  color: var(--bg-canvas);
+}
 
-    .theme_toggle > button {
-        width: 1.9rem;
-        height: 1.9rem;
-    }
+@media (pointer: coarse) {
+  .theme-toggle {
+    --size: 40px;
+  }
 }

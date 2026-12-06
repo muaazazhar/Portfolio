@@ -14,14 +14,14 @@ const contactOptions = [
     title: "Messenger",
     value: "Muaaz Azhar",
     link: "https://m.me/Mianmuaaz.azhar",
-    linkLabel: "Send A Message",
+    linkLabel: "Send a message",
   },
   {
     icon: BsWhatsapp,
-    title: "Whatsapp",
+    title: "WhatsApp",
     value: "+92304-4****86",
     link: "https://wa.me/923044195086?text=Hi%20Muaaz%2C%20I%20visited%20your%20portfolio%20and%20I%27m%20interested%20in%20your%20development%20services.%20I%27d%20like%20to%20discuss%20my%20project%2C%20timeline%2C%20and%20budget.",
-    linkLabel: "Send A Message",
+    linkLabel: "Send a message",
   },
 ];
 

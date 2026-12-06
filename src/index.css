@@ -1,171 +1,319 @@
-@import url("https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
-
-@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap');
-
-* {
-    margin: 0;
-    padding: 0;
-    border: 0;
-    outline: 0;
-    box-sizing: border-box;
-    list-style: none;
-    text-decoration: none;
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
+
+/* Palette: lichen paper, green-black ink, deep teal, signal amber (used only for the "request" motif). */
 :root,
-[data-theme="dark"] {
-    --color-bg: #010325;
-    --color-bg-variant: #2C2C6C;
-    --color-primary: #4DB5FF;
-    --color-primary-variant: rgba(77,181,255,0.4);
-    --color-white: #FFF;
-    --color-light: rgba(255, 255, 255, 0.6);
-    --color-nav-bg: rgba(0, 0, 0, 0.3);
-    --color-accent-soft-bg: rgba(47, 107, 255, 0.12);
-    --color-accent-soft-border: rgba(47, 107, 255, 0.35);
-    --color-surface-alpha: rgba(255, 255, 255, 0.05);
+[data-theme="light"] {
+  --bg-canvas: #e7eae2;
+  --bg-surface: #f3f5ef;
+  --bg-sunken: #dde1d7;
+  --bg-nav: rgba(231, 234, 226, 0.78);
 
-    --container-width-lg: 75%;
-    --container-width-md: 86%;
-    --container-width-sm: 90%;
+  --text-primary: #121614;
+  --text-secondary: #3c4540;
+  --text-muted: #5f6862;
 
-    --transition: all 400ms ease;
+  --border-subtle: rgba(18, 22, 20, 0.12);
+  --border-strong: rgba(18, 22, 20, 0.28);
 
-    color-scheme: dark;
+  --accent: #0b6c5c;
+  --accent-strong: #0a5c4e;
+  --accent-soft: rgba(11, 108, 92, 0.1);
+  --on-accent: #f3f5ef;
+
+  --signal: #e8a317;
+  --signal-ink: #8a5a00;
+
+  --shadow-lift: 0 30px 60px -30px rgba(18, 22, 20, 0.35);
+
+  color-scheme: light;
 }
 
-[data-theme="light"] {
-    --color-bg: #F3F5FB;
-    --color-bg-variant: #E4E9F8;
-    --color-primary: #2563EB;
-    --color-primary-variant: rgba(37, 99, 235, 0.18);
-    --color-white: #171A2B;
-    --color-light: rgba(23, 26, 43, 0.62);
-    --color-nav-bg: rgba(255, 255, 255, 0.6);
-    --color-accent-soft-bg: rgba(37, 99, 235, 0.08);
-    --color-accent-soft-border: rgba(37, 99, 235, 0.25);
-    --color-surface-alpha: rgba(23, 26, 43, 0.04);
+[data-theme="dark"] {
+  --bg-canvas: #0e1412;
+  --bg-surface: #151d1a;
+  --bg-sunken: #0a0f0d;
+  --bg-nav: rgba(14, 20, 18, 0.78);
 
-    color-scheme: light;
+  --text-primary: #e6ebe7;
+  --text-secondary: #b3bdb7;
+  --text-muted: #87928b;
+
+  --border-subtle: rgba(230, 235, 231, 0.1);
+  --border-strong: rgba(230, 235, 231, 0.24);
+
+  --accent: #3cc4a8;
+  --accent-strong: #6fdcc4;
+  --accent-soft: rgba(60, 196, 168, 0.12);
+  --on-accent: #0e1412;
+
+  --signal: #f2b437;
+  --signal-ink: #f2b437;
+
+  --shadow-lift: 0 30px 60px -30px rgba(0, 0, 0, 0.8);
+
+  color-scheme: dark;
+}
+
+:root {
+  --font: "Archivo Variable", "Archivo", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-code: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Type scale: modular 1.25 for body/UI, display sizes fluid. */
+  --step--1: 0.84rem;
+  --step-0: 1.0625rem;
+  --step-1: 1.33rem;
+  --step-2: 1.66rem;
+  --step-3: clamp(2rem, 4.2vw, 3.4rem);
+  --step-4: clamp(3.2rem, 11vw, 9.5rem);
+
+  --container-max: 1240px;
+  --container-gutter: clamp(1.25rem, 4vw, 3rem);
+  --nav-height: 68px;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-fast: 180ms var(--ease-out);
+  --transition-base: 320ms var(--ease-out);
 }
 
 html {
-    scroll-behavior: smooth;
-    height: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-height) + 1.5rem);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-size-adjust: 100%;
 }
 
-::-webkit-scrollbar{
-    display: none;
-}
 body {
-    font-family:'Raleway', sans-serif;
-    background: linear-gradient(var(--color-bg-variant),var(--color-bg), var(--color-bg-variant));
-    color: var(--color-white);
-    line-height: 1.7;
-    transition: background-color 300ms ease, color 300ms ease;
-}
-
-/* ========== GENERAL STYLES =========== */
-.container {
-    width: var(--container-width-lg);
-    margin: 0 auto;
-}
-
-/* Shared "surface" card look: subtle bg panel that inverts on hover.
-   Used by About stats, Contact options, Portfolio items, and Skill groups. */
-.surface-card {
-    background: var(--color-bg-variant);
-    border: 1px solid transparent;
-    transition: var(--transition);
-}
-
-.surface-card:hover {
-    background: transparent;
-    border-color: var(--color-primary-variant);
-    cursor: default;
-}
-
-h1, h2, h3, h4, h5 {
-    font-weight: 600;
-}
-
-h1 {
-    font-size: 2.5rem;
-}
-
-section {
-    margin-top: 8rem;
-    height: fit-content;
-}
-
-section > h2, section > h5 {
-    text-align: center;
-    color: var(--color-light);
-}
-
-section > h2 {
-    color: var(--color-primary);
-    margin-bottom: 3rem;
-}
-
-.text-light {
-    color: var(--color-light);
-}
-
-a {
-    color: var(--color-primary);
-    transition: var(--transition);
-}
-
-a:hover {
-    color: var(--color-white);
-}
-
-.btn{
-    width: max-content;
-    display: inline-block;
-    color: var(--color-primary);
-    padding: 0.75rem 1.2rem;
-    border-radius: 0.4rem;
-    cursor: pointer;
-    border: 1px solid var(--color-primary);
-    transition: var(--transition);
-}
-
-.btn-primary{
-    background: var(--color-primary);
-    color: var(--color-bg);
-}
-
-.btn:hover {
-    background: var(--color-white);
-    color: var(--color-bg);
-    border-color: transparent;
+  font-family: var(--font);
+  font-size: var(--step-0);
+  font-stretch: 100%;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+  transition: background-color var(--transition-base), color var(--transition-base);
 }
 
 img {
-    display: block;
-    width: 100%;
-    object-fit: cover;
+  display: block;
+  max-width: 100%;
 }
 
-/* ================== Tablet Media queries ================== */
-@media screen and (max-width: 1024px) {
-    .container {
-        width: var(--container-width-md);
-    }
-
-    section {
-        margin-top: 6rem;
-    }
+a {
+  color: inherit;
+  text-decoration: none;
 }
 
-/* ================== Mobile Media queries ================== */
-@media screen and (max-width: 600px){
-    .container {
-        width: var(--container-width-sm);
-    }
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
 
-    section > h2 {
-        margin-bottom: 2rem;
-    }
+ul,
+ol {
+  list-style: none;
+}
+
+::selection {
+  background: var(--signal);
+  color: #121614;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 200;
+  padding: 0.65rem 1.1rem;
+  background: var(--text-primary);
+  color: var(--bg-canvas);
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: var(--step--1);
+  transition: top var(--transition-fast);
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.container {
+  width: min(100% - (var(--container-gutter) * 2), var(--container-max));
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: clamp(5rem, 10vw, 9rem);
+}
+
+/* Section heading: a wide display title with the lead set beside it on large screens. */
+.section-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 1rem 4rem;
+  margin-bottom: clamp(3rem, 6vw, 5rem);
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.section-title {
+  font-size: var(--step-3);
+  font-weight: 760;
+  font-stretch: 125%;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.section-lead {
+  color: var(--text-secondary);
+  max-width: 44ch;
+  text-wrap: pretty;
+}
+
+/* Buttons */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 46px;
+  padding: 0.75rem 1.3rem;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 620;
+  line-height: 1;
+  cursor: pointer;
+  border: 1px solid transparent;
+  white-space: nowrap;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    color var(--transition-fast),
+    border-color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+/* Fill wipes up from the bottom on hover. */
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transform: translateY(101%);
+  transition: transform 420ms var(--ease-out);
+}
+
+.btn:hover::before {
+  transform: translateY(0);
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn svg {
+  transition: transform var(--transition-fast);
+}
+
+.btn:hover svg {
+  transform: translate(2px, -2px);
+}
+
+.btn-primary {
+  background: var(--text-primary);
+  color: var(--bg-canvas);
+}
+
+.btn-primary::before {
+  background: var(--accent);
+}
+
+.btn-primary:hover {
+  color: var(--on-accent);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+
+.btn-secondary::before {
+  background: var(--text-primary);
+}
+
+.btn-secondary:hover {
+  color: var(--bg-canvas);
+  border-color: var(--text-primary);
+}
+
+.btn:disabled {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+/* Underlined text link that draws in on hover. */
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 600;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 360ms var(--ease-out), color var(--transition-fast);
+  padding-bottom: 2px;
+}
+
+.text-link:hover {
+  background-size: 100% 1px;
+  color: var(--accent);
+}
+
+@media (max-width: 900px) {
+  .section-header {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

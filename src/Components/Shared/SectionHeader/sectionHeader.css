@@ -1,0 +1,31 @@
+.section-header {
+  position: relative;
+  border-bottom: 0;
+}
+
+.section-header-rule {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--border-strong);
+  transform-origin: left;
+}
+
+.section-title-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  /* Room for descenders inside the mask. */
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.section-title-mask + .section-title-mask {
+  margin-left: 0.24em;
+}
+
+.section-title-word {
+  display: inline-block;
+}

@@ -1,5 +1,103 @@
-.projects_container {
-    display: flex;
-    flex-direction: column;
-    gap: 3rem;
+.projects {
+  /* Slide-in content starts off-screen left; clip (not hidden) keeps sticky children working. */
+  overflow-x: clip;
+}
+
+.project-index {
+  position: relative;
+  margin-bottom: clamp(5rem, 10vw, 8rem);
+}
+
+.project-index-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.3fr) auto 28px;
+  align-items: center;
+  gap: 1rem 2rem;
+  padding: clamp(1.1rem, 2.4vw, 1.75rem) 0;
+  border-bottom: 1px solid var(--border-subtle);
+  transition: opacity var(--transition-base), padding var(--transition-base);
+}
+
+.project-index-row.is-dimmed {
+  opacity: 0.35;
+}
+
+.project-index-name {
+  font-size: clamp(2rem, 4.6vw, 3.6rem);
+  font-weight: 760;
+  font-stretch: 125%;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  transition: transform 500ms var(--ease-out);
+}
+
+.project-index-row:hover .project-index-name,
+.project-index-row:focus-visible .project-index-name {
+  transform: translateX(0.75rem);
+}
+
+.project-index-tagline {
+  color: var(--text-secondary);
+}
+
+.project-index-kind {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.project-index-arrow {
+  color: var(--text-muted);
+  transition: transform 500ms var(--ease-out), color var(--transition-fast);
+}
+
+.project-index-row:hover .project-index-arrow {
+  transform: rotate(-45deg);
+  color: var(--signal-ink);
+}
+
+.project-index-preview {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 50;
+  pointer-events: none;
+}
+
+.project-index-preview-img {
+  position: absolute;
+  width: 340px;
+  translate: 24px -50%;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-lift);
+}
+
+.project-index-preview-img.is-mobile {
+  width: 150px;
+}
+
+.projects-list {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(6rem, 12vw, 10rem);
+}
+
+@media (max-width: 900px) {
+  .project-index-row {
+    grid-template-columns: minmax(0, 1fr) 28px;
+    gap: 0.35rem 1rem;
+  }
+
+  .project-index-tagline {
+    grid-column: 1;
+    font-size: 0.95rem;
+  }
+
+  .project-index-kind {
+    display: none;
+  }
+
+  .project-index-arrow {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
 }
