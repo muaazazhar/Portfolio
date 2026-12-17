@@ -45,6 +45,12 @@ const About = () => {
                 {paragraph}
               </p>
             ))}
+            <p className="about-paragraph">
+              I also build{" "}
+              <a href="https://sparquill.com/" className="text-link">Sparquill</a>, software for online
+              sellers, starting with free{" "}
+              <a href="https://tools.sparquill.com/" className="text-link">marketplace fee calculators</a>.
+            </p>
 
             <ul className="about-principles">
               {engineeringPrinciples.map((item, i) => (

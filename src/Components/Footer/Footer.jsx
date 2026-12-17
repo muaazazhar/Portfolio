@@ -4,6 +4,7 @@ import "./footer.css";
 import { FiArrowUp, FiArrowUpRight } from "react-icons/fi";
 
 const LINKS = [
+  { href: "https://sparquill.com/", label: "Sparquill" },
   { href: "https://github.com/muaazazhar/", label: "GitHub" },
   { href: "https://www.linkedin.com/in/muaaz-azhar-664a771a2/", label: "LinkedIn" },
   { href: "https://www.facebook.com/Mianmuaaz.azhar", label: "Facebook" },

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://muaaz.sparquill.com/sitemap.xml
