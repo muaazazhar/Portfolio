@@ -1,7 +1,7 @@
 # Muaaz Azhar — Portfolio
 
 Single-page portfolio built with Create React App, deployed to GitHub Pages at
-<https://muaazazhar.github.io/Portfolio/>.
+<https://muaaz.sparquill.com/>.
 
 ## Run locally
 
