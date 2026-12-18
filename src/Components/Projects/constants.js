@@ -1,39 +1,39 @@
-import novahireHiringDashboard from "../../assets/projects/novahire/hiring-dashboard.jpg";
-import novahireApplicantKanban from "../../assets/projects/novahire/applicant-kanban.jpg";
-import novahireCandidateDashboard from "../../assets/projects/novahire/candidate-dashboard.jpg";
-import novahireHiringAnalytics from "../../assets/projects/novahire/hiring-analytics.jpg";
-import novahireMessaging from "../../assets/projects/novahire/messaging.jpg";
+import talentHiringDashboard from "../../assets/projects/sparquill-talent/hiring-dashboard.jpg";
+import talentApplicantKanban from "../../assets/projects/sparquill-talent/applicant-kanban.jpg";
+import talentCandidateDashboard from "../../assets/projects/sparquill-talent/candidate-dashboard.jpg";
+import talentHiringAnalytics from "../../assets/projects/sparquill-talent/hiring-analytics.jpg";
+import talentMessaging from "../../assets/projects/sparquill-talent/messaging.jpg";
 
-import novaflowPlatformDashboard from "../../assets/projects/novaflow/platform-dashboard.jpg";
-import novaflowOrgDashboard from "../../assets/projects/novaflow/org-dashboard.jpg";
-import novaflowInventoryCatalogue from "../../assets/projects/novaflow/inventory-catalogue.jpg";
-import novaflowAssetApproval from "../../assets/projects/novaflow/asset-approval.jpg";
-import novaflowComplaintTracking from "../../assets/projects/novaflow/complaint-tracking.jpg";
+import stockPlatformDashboard from "../../assets/projects/sparquill-stock/platform-dashboard.jpg";
+import stockOrgDashboard from "../../assets/projects/sparquill-stock/org-dashboard.jpg";
+import stockInventoryCatalogue from "../../assets/projects/sparquill-stock/inventory-catalogue.jpg";
+import stockAssetApproval from "../../assets/projects/sparquill-stock/asset-approval.jpg";
+import stockComplaintTracking from "../../assets/projects/sparquill-stock/complaint-tracking.jpg";
 
-import novacartStorefrontHome from "../../assets/projects/novacart/storefront-home.jpg";
-import novacartProductDetail from "../../assets/projects/novacart/product-detail.jpg";
-import novacartMerchantDashboard from "../../assets/projects/novacart/merchant-dashboard.jpg";
-import novacartAnalytics from "../../assets/projects/novacart/analytics.jpg";
-import novacartOrderManagement from "../../assets/projects/novacart/order-management.jpg";
+import shopStorefrontHome from "../../assets/projects/sparquill-shop/storefront-home.jpg";
+import shopProductDetail from "../../assets/projects/sparquill-shop/product-detail.jpg";
+import shopMerchantDashboard from "../../assets/projects/sparquill-shop/merchant-dashboard.jpg";
+import shopAnalytics from "../../assets/projects/sparquill-shop/analytics.jpg";
+import shopOrderManagement from "../../assets/projects/sparquill-shop/order-management.jpg";
 
-import novastoreCatalogueHome from "../../assets/projects/novastore/catalogue-home.jpg";
-import novastoreCheckoutPayment from "../../assets/projects/novastore/checkout-payment.jpg";
-import novastoreWallet from "../../assets/projects/novastore/wallet.jpg";
-import novastoreAdminPanel from "../../assets/projects/novastore/admin-panel.jpg";
-import novastoreOrderManagement from "../../assets/projects/novastore/order-management.jpg";
+import marketCatalogueHome from "../../assets/projects/sparquill-market/catalogue-home.jpg";
+import marketCheckoutPayment from "../../assets/projects/sparquill-market/checkout-payment.jpg";
+import marketWallet from "../../assets/projects/sparquill-market/wallet.jpg";
+import marketAdminPanel from "../../assets/projects/sparquill-market/admin-panel.jpg";
+import marketOrderManagement from "../../assets/projects/sparquill-market/order-management.jpg";
 
 const projects = [
   {
-    id: "novahire",
+    id: "sparquill-talent",
     index: "01",
     category: "Recruitment SaaS",
     deviceType: "web",
     previewHost: "nov-hire-fe-psi.vercel.app",
-    name: "NovaHire",
+    name: "Sparquill Talent",
     tagline: "Recruitment and applicant-tracking platform",
     stack: "React 19, NestJS, Prisma, PostgreSQL",
     description: [
-      "NovaHire is an end-to-end hiring platform serving three distinct audiences from a single codebase. Candidates search a public job board, build a profile, upload a resume and track applications through to interview. Recruiters publish roles and move applicants through a configurable six-stage pipeline on a drag-and-drop board, compare shortlisted candidates side by side, schedule interviews and review hiring analytics. Administrators oversee users, companies, jobs and permissions across the platform.",
+      "Sparquill Talent is an end-to-end hiring platform serving three distinct audiences from a single codebase. Candidates search a public job board, build a profile, upload a resume and track applications through to interview. Recruiters publish roles and move applicants through a configurable six-stage pipeline on a drag-and-drop board, compare shortlisted candidates side by side, schedule interviews and review hiring analytics. Administrators oversee users, companies, jobs and permissions across the platform.",
       "An integrated AI layer parses and scores resumes, generates job descriptions and cover letters, and produces candidate-to-job match scores. The provider is pluggable (OpenAI, Anthropic or Groq) and the AI module is fully decoupled from the database — controllers load structured data and pass DTOs into the service, keeping the boundary clean and testable. Messaging and notifications are delivered in real time over a Socket.IO gateway.",
     ],
     features: [
@@ -59,29 +59,29 @@ const projects = [
     },
     demoNote: "Sign in at the live URL above. Each account opens a different role-based experience.",
     demoAccounts: [
-      { role: "Recruiter", email: "recruiter1@novahire.app", password: "Password123!", access: "Recruiter" },
-      { role: "Candidate", email: "candidate1@novahire.app", password: "Password123!", access: "Candidate" },
-      { role: "Administrator", email: "admin@novahire.app", password: "Admin123!", access: "Admin" },
+      { role: "Recruiter", email: "recruiter1@talent.sparquill.com", password: "Password123!", access: "Recruiter" },
+      { role: "Candidate", email: "candidate1@talent.sparquill.com", password: "Password123!", access: "Candidate" },
+      { role: "Administrator", email: "admin@talent.sparquill.com", password: "Admin123!", access: "Admin" },
     ],
     screenshots: [
-      { src: novahireHiringDashboard, caption: "Recruiter hiring dashboard — open roles, application volume and pipeline distribution by stage" },
-      { src: novahireApplicantKanban, caption: "Applicant tracking — drag-and-drop Kanban board across the six-stage hiring pipeline" },
-      { src: novahireCandidateDashboard, caption: "Candidate dashboard — active applications, saved jobs and upcoming interviews" },
-      { src: novahireHiringAnalytics, caption: "Hiring analytics — funnel conversion and time-to-hire reporting" },
-      { src: novahireMessaging, caption: "Real-time messaging between recruiters and candidates over WebSockets" },
+      { src: talentHiringDashboard, caption: "Recruiter hiring dashboard — open roles, application volume and pipeline distribution by stage" },
+      { src: talentApplicantKanban, caption: "Applicant tracking — drag-and-drop Kanban board across the six-stage hiring pipeline" },
+      { src: talentCandidateDashboard, caption: "Candidate dashboard — active applications, saved jobs and upcoming interviews" },
+      { src: talentHiringAnalytics, caption: "Hiring analytics — funnel conversion and time-to-hire reporting" },
+      { src: talentMessaging, caption: "Real-time messaging between recruiters and candidates over WebSockets" },
     ],
   },
   {
-    id: "novaflow",
+    id: "sparquill-stock",
     index: "02",
     category: "Multi-tenant B2B operations",
     deviceType: "web",
     previewHost: "nova-flow-fe.vercel.app",
-    name: "NovaFlow",
+    name: "Sparquill Stock",
     tagline: "Multi-tenant inventory and asset operations platform",
     stack: "React, NestJS, TypeORM, PostgreSQL",
     description: [
-      "NovaFlow is a multi-tenant platform for organisations that need to track physical and licensed assets across departments and employees. It operates on two tiers. At the platform tier, super admins onboard tenant organisations, provision their administrators, triage inbound access requests and handle escalated complaints, with analytics on organisation and admin growth. At the tenant tier, each organisation's administrators manage their own departments, employees, vendors and inventory in complete isolation from other tenants.",
+      "Sparquill Stock is a multi-tenant platform for organisations that need to track physical and licensed assets across departments and employees. It operates on two tiers. At the platform tier, super admins onboard tenant organisations, provision their administrators, triage inbound access requests and handle escalated complaints, with analytics on organisation and admin growth. At the tenant tier, each organisation's administrators manage their own departments, employees, vendors and inventory in complete isolation from other tenants.",
       "The asset lifecycle is modelled explicitly: items are catalogued by category and sub-category, assigned to employees, requested through an approval workflow, returned when no longer needed, and escalated via complaints when faulty. Dashboards surface assigned versus unassigned stock by category and complaint resolution trends over time, so operations leads can see where equipment and attention are going.",
     ],
     features: [
@@ -106,29 +106,29 @@ const projects = [
     },
     demoNote: "The super admin account shows the platform tier. The two organisation admin accounts belong to different tenants — signing into each demonstrates data isolation between organisations.",
     demoAccounts: [
-      { role: "Super Admin", email: "admin@novaflow.app", password: "NovaFlowAdmin1!", access: "Platform" },
+      { role: "Super Admin", email: "admin@stock.sparquill.com", password: "StockAdmin1!", access: "Platform" },
       { role: "Org Admin", email: "maya.chen@northwind-logistics.com", password: "Password123!", access: "Northwind" },
       { role: "Org Admin", email: "owen.blake@cascadefleet.com", password: "Password123!", access: "Cascade Fleet" },
     ],
     screenshots: [
-      { src: novaflowPlatformDashboard, caption: "Platform dashboard — organisations, administrators, complaints and access requests with growth analytics" },
-      { src: novaflowOrgDashboard, caption: "Organisation dashboard — assigned versus unassigned assets by category and complaint trends" },
-      { src: novaflowInventoryCatalogue, caption: "Inventory catalogue with search, category and sub-category filtering" },
-      { src: novaflowAssetApproval, caption: "Asset request and approval workflow" },
-      { src: novaflowComplaintTracking, caption: "Employee complaint tracking with resolution status" },
+      { src: stockPlatformDashboard, caption: "Platform dashboard — organisations, administrators, complaints and access requests with growth analytics" },
+      { src: stockOrgDashboard, caption: "Organisation dashboard — assigned versus unassigned assets by category and complaint trends" },
+      { src: stockInventoryCatalogue, caption: "Inventory catalogue with search, category and sub-category filtering" },
+      { src: stockAssetApproval, caption: "Asset request and approval workflow" },
+      { src: stockComplaintTracking, caption: "Employee complaint tracking with resolution status" },
     ],
   },
   {
-    id: "novacart",
+    id: "sparquill-shop",
     index: "03",
     category: "E-commerce with streaming AI",
     deviceType: "web",
     previewHost: "nova-cart-fe.vercel.app",
-    name: "NovaCart",
+    name: "Sparquill Shop",
     tagline: "E-commerce storefront and admin console",
     stack: "React 19, NestJS 11, Prisma, PostgreSQL",
     description: [
-      "NovaCart pairs a customer-facing storefront with a complete merchant admin console. Shoppers browse a hundred-product catalogue organised by category, brand and curated collection, open product pages with image galleries, variant selection, stock levels and customer reviews, then move through wishlist, cart and checkout to an order history with delivery status and receipts.",
+      "Sparquill Shop pairs a customer-facing storefront with a complete merchant admin console. Shoppers browse a hundred-product catalogue organised by category, brand and curated collection, open product pages with image galleries, variant selection, stock levels and customer reviews, then move through wishlist, cart and checkout to an order history with delivery status and receipts.",
       "On the merchant side, the admin console reports revenue, order volume, customer counts and low-stock alerts, with analytics covering sales by day, average order value and order status distribution. Administrators manage the product catalogue, fulfil and update orders, manage customers, issue coupons and configure store settings. The storefront also carries an AI shopping assistant that streams responses over server-sent events to find products, answer questions, compare items and suggest cart add-ons.",
     ],
     features: [
@@ -153,27 +153,27 @@ const projects = [
     demoNote: "The customer account has existing orders and reviews already seeded. The administrator account opens the merchant console at /admin.",
     demoAccounts: [
       { role: "Customer", email: "michael.miller7@example.com", password: "Customer@123", access: "Storefront" },
-      { role: "Administrator", email: "admin@novacart.com", password: "Admin@123456", access: "Admin console" },
+      { role: "Administrator", email: "admin@shop.sparquill.com", password: "Admin@123456", access: "Admin console" },
     ],
     screenshots: [
-      { src: novacartStorefrontHome, caption: "Storefront home with featured products and curated collections" },
-      { src: novacartProductDetail, caption: "Product detail — gallery, variants, stock, reviews and wishlist" },
-      { src: novacartMerchantDashboard, caption: "Merchant dashboard — revenue, orders, customers, recent transactions and low-stock alerts" },
-      { src: novacartAnalytics, caption: "Analytics — revenue trend, average order value and order status distribution" },
-      { src: novacartOrderManagement, caption: "Order management and fulfilment" },
+      { src: shopStorefrontHome, caption: "Storefront home with featured products and curated collections" },
+      { src: shopProductDetail, caption: "Product detail — gallery, variants, stock, reviews and wishlist" },
+      { src: shopMerchantDashboard, caption: "Merchant dashboard — revenue, orders, customers, recent transactions and low-stock alerts" },
+      { src: shopAnalytics, caption: "Analytics — revenue trend, orders per customer and order status" },
+      { src: shopOrderManagement, caption: "Order management and fulfilment" },
     ],
   },
   {
-    id: "novastore",
+    id: "sparquill-market",
     index: "04",
     category: "Mobile commerce for iOS and Android",
     deviceType: "mobile",
     previewHost: "Expo, React Native",
-    name: "NovaStore",
+    name: "Sparquill Market",
     tagline: "Cross-platform mobile commerce app for iOS and Android",
     stack: "React Native (Expo), NestJS, TypeORM",
     description: [
-      "NovaStore is a React Native retail app that puts the storefront and the back office in the same binary. Customers browse a categorised catalogue with discount pricing, build a cart with quantity controls and live savings totals, and check out using payment methods suited to the local market — cash on delivery, bank transfer with uploaded proof, or Easypaisa and JazzCash mobile wallets — with a delivery address that can be filled from the device's current location. Orders produce receipts, and a wallet plus custom-order request flow covers items not in the standard catalogue.",
+      "Sparquill Market is a React Native retail app that puts the storefront and the back office in the same binary. Customers browse a categorised catalogue with discount pricing, build a cart with quantity controls and live savings totals, and check out using payment methods suited to the local market — cash on delivery, bank transfer with uploaded proof, or Easypaisa and JazzCash mobile wallets — with a delivery address that can be filled from the device's current location. Orders produce receipts, and a wallet plus custom-order request flow covers items not in the standard catalogue.",
       "Store owners sign in to the same app and get an admin panel: product and category management with image attachments, order management showing customer details and status, and store settings controlling payment options, delivery charges and which products are featured. Authentication tokens are held in the device secure store, with email OTP verification and password reset handled over transactional email.",
     ],
     features: [
@@ -193,18 +193,18 @@ const projects = [
       frontendRepo: "https://github.com/muaazazhar/NovaStore-FE",
       backendRepo: "https://github.com/muaazazhar/NovaStore-BE",
     },
-    liveNote: "As a native mobile application, NovaStore has no public web URL. A build can be provided on request for device testing, and the screenshots below are captured from the running application against a seeded database.",
+    liveNote: "As a native mobile application, Sparquill Market has no public web URL. A build can be provided on request for device testing, and the screenshots below are captured from the running application against a seeded database.",
     demoNote: "These credentials apply to the mobile build. The administrator account unlocks the in-app admin panel.",
     demoAccounts: [
       { role: "Customer", email: "customer@store.com", password: "customer123", access: "Shopper" },
       { role: "Administrator", email: "admin@store.com", password: "admin123", access: "Admin panel" },
     ],
     screenshots: [
-      { src: novastoreCatalogueHome, caption: "Catalogue home" },
-      { src: novastoreCheckoutPayment, caption: "Checkout & payment methods" },
-      { src: novastoreWallet, caption: "Wallet" },
-      { src: novastoreAdminPanel, caption: "In-app admin panel" },
-      { src: novastoreOrderManagement, caption: "Order management" },
+      { src: marketCatalogueHome, caption: "Catalogue home" },
+      { src: marketCheckoutPayment, caption: "Checkout & payment methods" },
+      { src: marketWallet, caption: "Wallet" },
+      { src: marketAdminPanel, caption: "In-app admin panel" },
+      { src: marketOrderManagement, caption: "Order management" },
     ],
   },
 ];
